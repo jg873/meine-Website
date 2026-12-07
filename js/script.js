@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 3. Light / Dark Mode Toggle
+    // 3. Light / Dark Mode Toggle (Deutsch)
     const themeToggle = document.getElementById('theme-toggle');
     const themeIcon = themeToggle.querySelector('.icon');
     const themeLabel = themeToggle.querySelector('.label');
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.toggle('dark-mode');
         const isDark = document.body.classList.contains('dark-mode');
         themeIcon.textContent = isDark ? '☾' : '☀';
-        themeLabel.textContent = isDark ? 'Dark' : 'Light';
+        themeLabel.textContent = isDark ? 'Dunkel' : 'Hell';
     });
 
     // 4. Back to top smooth scroll
