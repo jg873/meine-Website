@@ -228,13 +228,36 @@
                 </div>
 
                 <div class="footer-end mono">
-                    <span>© 2026 JAKOB GASTELL</span>
+                    <div class="footer-legal-group">
+                        <span>© 2026 JAKOB GASTELL</span>
+                        <div class="legal-buttons">
+                            <button type="button" class="legal-btn" data-legal="IMPRESSUM">Impressum</button>
+                            <span>/</span>
+                            <button type="button" class="legal-btn" data-legal="DATENSCHUTZ">Datenschutz</button>
+                        </div>
+                    </div>
                     <button id="back-to-top" class="top-btn">[NACH OBEN ↑]</button>
                 </div>
             </footer>
 
         </div>
     </main>
+
+    <!-- MODAL KASTEN FÜR IMPRESSUM & DATENSCHUTZ -->
+    <div id="legal-modal" class="legal-modal" aria-hidden="true">
+        <div class="legal-modal-box">
+            <div class="legal-modal-header">
+                <span id="legal-modal-title" class="mono">IMPRESSUM</span>
+                <button type="button" id="legal-modal-close" class="legal-close mono">[SCHLIESSEN ×]</button>
+            </div>
+            <div class="legal-modal-body">
+                <p><strong>Jakob Gastell</strong></p>
+                <p>Am Graben 12a, 81735 München</p>
+                <p>E-Mail: <a href="mailto:jakobgastell@gmail.com">jakobgastell@gmail.com</a></p>
+                <p class="legal-note">Alle Werke sind urheberrechtlich geschützte Originale von Jakob Gastell.</p>
+            </div>
+        </div>
+    </div>
 
     <script src="js/script.js"></script>
 </body>
