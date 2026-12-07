@@ -43,25 +43,37 @@ document.addEventListener('DOMContentLoaded', () => {
         themeText.textContent = isDark ? '[LIGHT]' : '[DARK]';
     });
 
-    // 4. Floating Project Preview on Hover
-    const previewBox = document.getElementById('floating-preview');
-    const previewTitle = document.getElementById('preview-title');
-    const projectRows = document.querySelectorAll('.project-row');
+    // 4. Impressum & Datenschutz Modal
+    const legalModal = document.getElementById('legal-modal');
+    const legalTitle = document.getElementById('legal-modal-title');
+    const legalClose = document.getElementById('legal-modal-close');
+    const legalButtons = document.querySelectorAll('.legal-btn');
 
-    projectRows.forEach(row => {
-        row.addEventListener('mouseenter', () => {
-            previewTitle.textContent = row.getAttribute('data-preview');
-            previewBox.classList.add('visible');
+    legalButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            legalTitle.textContent = btn.getAttribute('data-legal');
+            legalModal.classList.add('open');
+            legalModal.setAttribute('aria-hidden', 'false');
         });
+    });
 
-        row.addEventListener('mousemove', (e) => {
-            previewBox.style.left = (e.clientX + 140) + 'px';
-            previewBox.style.top = (e.clientY - 20) + 'px';
-        });
+    const closeModal = () => {
+        legalModal.classList.remove('open');
+        legalModal.setAttribute('aria-hidden', 'true');
+    };
 
-        row.addEventListener('mouseleave', () => {
-            previewBox.classList.remove('visible');
-        });
+    legalClose.addEventListener('click', closeModal);
+
+    legalModal.addEventListener('click', (e) => {
+        if (e.target === legalModal) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && legalModal.classList.contains('open')) {
+            closeModal();
+        }
     });
 
     // 5. Back to Top
