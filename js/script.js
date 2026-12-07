@@ -1,56 +1,71 @@
 document.addEventListener('DOMContentLoaded', () => {
     
     // 1. Scroll Reveal Animation
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
-                revealObserver.unobserve(entry.target);
+                observer.unobserve(entry.target);
             }
         });
-    }, {
-        threshold: 0.12
-    });
+    }, { threshold: 0.1 });
 
-    revealElements.forEach(el => revealObserver.observe(el));
+    revealEls.forEach(el => observer.observe(el));
 
-    // 2. Process Accordion
-    const accordionHeaders = document.querySelectorAll('.accordion-header');
-    accordionHeaders.forEach(header => {
-        header.addEventListener('click', () => {
-            const item = header.parentElement;
-            const content = header.nextElementSibling;
-            const isOpen = item.classList.contains('active');
+    // 2. Minimal Accordion
+    const triggers = document.querySelectorAll('.acc-trigger');
+    triggers.forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const item = trigger.parentElement;
+            const panel = trigger.nextElementSibling;
+            const isActive = item.classList.contains('active');
 
-            // Close all others
-            document.querySelectorAll('.accordion-item').forEach(i => {
-                i.classList.remove('active');
-                i.querySelector('.accordion-content').style.maxHeight = null;
+            document.querySelectorAll('.acc-item').forEach(el => {
+                el.classList.remove('active');
+                el.querySelector('.acc-panel').style.maxHeight = null;
             });
 
-            if (!isOpen) {
+            if (!isActive) {
                 item.classList.add('active');
-                content.style.maxHeight = content.scrollHeight + 'px';
+                panel.style.maxHeight = panel.scrollHeight + 'px';
             }
         });
     });
 
-    // 3. Light / Dark Mode Toggle (Deutsch)
+    // 3. Dark / Light Mode Toggle
     const themeToggle = document.getElementById('theme-toggle');
-    const themeIcon = themeToggle.querySelector('.icon');
-    const themeLabel = themeToggle.querySelector('.label');
+    const themeText = document.getElementById('theme-text');
 
     themeToggle.addEventListener('click', () => {
         document.body.classList.toggle('dark-mode');
         const isDark = document.body.classList.contains('dark-mode');
-        themeIcon.textContent = isDark ? '☾' : '☀';
-        themeLabel.textContent = isDark ? 'Dunkel' : 'Hell';
+        themeText.textContent = isDark ? '[LIGHT]' : '[DARK]';
     });
 
-    // 4. Back to top smooth scroll
-    const backToTop = document.getElementById('back-to-top');
-    backToTop.addEventListener('click', () => {
+    // 4. Floating Project Preview on Hover
+    const previewBox = document.getElementById('floating-preview');
+    const previewTitle = document.getElementById('preview-title');
+    const projectRows = document.querySelectorAll('.project-row');
+
+    projectRows.forEach(row => {
+        row.addEventListener('mouseenter', () => {
+            previewTitle.textContent = row.getAttribute('data-preview');
+            previewBox.classList.add('visible');
+        });
+
+        row.addEventListener('mousemove', (e) => {
+            previewBox.style.left = (e.clientX + 140) + 'px';
+            previewBox.style.top = (e.clientY - 20) + 'px';
+        });
+
+        row.addEventListener('mouseleave', () => {
+            previewBox.classList.remove('visible');
+        });
+    });
+
+    // 5. Back to Top
+    document.getElementById('back-to-top').addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 });
