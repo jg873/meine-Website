@@ -4,214 +4,244 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jakob Gastell — Mediengestalter Digital & Print</title>
-    <!-- Google Font: Inter -->
+    <!-- Moderne Editorial Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <div class="container">
-        <!-- HEADER / NAVIGATION -->
-        <header class="navbar reveal">
-            <a href="index.html" class="logo">Jakob Gastell</a>
-            <nav class="nav-links">
-                <a href="#about">Über mich</a>
-                <a href="#work">Arbeiten</a>
-                <a href="#process">Arbeitsweise</a>
-                <a href="#contact">Kontakt</a>
-            </nav>
-            <button id="theme-toggle" class="theme-btn" aria-label="Darstellung wechseln">
-                <span class="icon">☀</span> <span class="label">Hell</span>
-            </button>
-        </header>
+    <!-- MINIMALISTISCHE TOP-BAR -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="brand">
+                <span class="status-dot"></span>
+                <span>Jakob Gastell</span>
+            </a>
 
-        <!-- HERO SECTION -->
-        <section class="hero" id="about">
-            <div class="hero-title-wrapper reveal">
-                <h1 class="hero-title">
-                    Medien-<br>
-                    gestalter
+            <div class="topbar-meta">
+                <span class="mono hide-mobile">DIGITAL &amp; PRINT — PORTFOLIO ’26</span>
+                <button id="theme-toggle" class="theme-switch" aria-label="Darstellung wechseln">
+                    <span class="mono" id="theme-text">[DARK]</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HAUPT-LAYOUT: ASYMMETRISCHES EDITORIAL GRID -->
+    <main class="editorial-layout">
+        
+        <!-- LINKE SPALTE (STICKY INFO & NAVIGATION) -->
+        <aside class="sidebar">
+            <div class="sidebar-content">
+                <p class="mono label-tag">[00] PROFIL</p>
+                <h1 class="hero-headline">
+                    Mediengestalter für Digital &amp; Print.
                 </h1>
-                <p class="hero-badge">
-                    Schwerpunkt Digital &amp; Print, Editorial Design, Werbemittel und Illustration.
+                <p class="bio-text">
+                    Fokus auf reduzierte Typografie, durchdachte Printmedien und zeitgemäße visuelle Konzepte — vom ersten Entwurf bis zur finalen Reinzeichnung.
                 </p>
-            </div>
 
-            <div class="hero-bottom reveal">
-                <div class="hero-intro">
-                    <p>
-                        Ich bin Jakob Gastell – Mediengestalter für Digital und Print. Mit einem klaren Blick für Typografie, Layout und visuelles Storytelling entwickle ich durchdachte Gestaltungskonzepte vom ersten Entwurf bis zum fertigen Druck- oder Digitalprodukt.
-                    </p>
-                    <a href="#work" class="btn-pill">
-                        Arbeiten ansehen <span class="arrow">→</span>
+                <nav class="side-nav">
+                    <a href="#arbeiten" class="nav-item">
+                        <span class="mono">01</span> Ausgewählte Arbeiten
+                    </a>
+                    <a href="#disziplinen" class="nav-item">
+                        <span class="mono">02</span> Schwerpunkte
+                    </a>
+                    <a href="#arbeitsweise" class="nav-item">
+                        <span class="mono">03</span> Arbeitsweise
+                    </a>
+                    <a href="#kontakt" class="nav-item">
+                        <span class="mono">04</span> Kontakt
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <a href="mailto:kontakt@jakob-gastell.de" class="minimal-link">
+                        kontakt@jakob-gastell.de ↗
+                    </a>
+                    <div class="social-row mono">
+                        <a href="#" target="_blank">IG</a>
+                        <span>/</span>
+                        <a href="#" target="_blank">BE</a>
+                        <span>/</span>
+                        <a href="#" target="_blank">IN</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- RECHTE SPALTE (SCROLLBARER CONTENT) -->
+        <div class="content-stream">
+
+            <!-- SEKTION 01: AUSGEWÄHLTE ARBEITEN -->
+            <section id="arbeiten" class="stream-section reveal">
+                <div class="section-meta">
+                    <span class="mono">[01] AUSGEWÄHLTE ARBEITEN</span>
+                    <span class="mono">04 PROJEKTE</span>
+                </div>
+
+                <div class="project-index">
+                    <a href="projekt-poster.html" class="project-row" data-preview="Poster-Serie — Typografie & Plakat">
+                        <div class="project-left">
+                            <span class="mono project-num">01</span>
+                            <h2 class="project-name">Poster-Serie</h2>
+                        </div>
+                        <div class="project-right">
+                            <span class="project-cat">Print / Typografie</span>
+                            <span class="mono project-year">2026</span>
+                            <span class="project-arrow">→</span>
+                        </div>
+                    </a>
+
+                    <a href="projekt-flyer.html" class="project-row" data-preview="Flyer & Editorial — Layout & Druckvorstufe">
+                        <div class="project-left">
+                            <span class="mono project-num">02</span>
+                            <h2 class="project-name">Flyer &amp; Editorial</h2>
+                        </div>
+                        <div class="project-right">
+                            <span class="project-cat">Satz / Druck</span>
+                            <span class="mono project-year">2026</span>
+                            <span class="project-arrow">→</span>
+                        </div>
+                    </a>
+
+                    <a href="projekt-rollup.html" class="project-row" data-preview="Rollup — Großformat & Markenauftritt">
+                        <div class="project-left">
+                            <span class="mono project-num">03</span>
+                            <h2 class="project-name">Rollup Systeme</h2>
+                        </div>
+                        <div class="project-right">
+                            <span class="project-cat">Großformat / Messe</span>
+                            <span class="mono project-year">2025</span>
+                            <span class="project-arrow">→</span>
+                        </div>
+                    </a>
+
+                    <a href="projekt-illustrationen.html" class="project-row" data-preview="Illustrationen — Digitale Grafik & Vektor">
+                        <div class="project-left">
+                            <span class="mono project-num">04</span>
+                            <h2 class="project-name">Illustrationen</h2>
+                        </div>
+                        <div class="project-right">
+                            <span class="project-cat">Digital / Illustration</span>
+                            <span class="mono project-year">2025</span>
+                            <span class="project-arrow">→</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- SEKTION 02: SCHWERPUNKTE (MINIMALISTISCHES RASTER) -->
+            <section id="disziplinen" class="stream-section reveal">
+                <div class="section-meta">
+                    <span class="mono">[02] GESTALTERISCHE SCHWERPUNKTE</span>
+                    <span class="mono">DIGITAL &amp; PRINT</span>
+                </div>
+
+                <div class="discipline-grid">
+                    <div class="discipline-box">
+                        <span class="mono box-index">A / PRINT</span>
+                        <h3>Editorial &amp; Werbemittel</h3>
+                        <p>Konzeption, Rasteraufbau, Typografie und druckfertige Aufbereitung für Plakate, Flyer, Broschüren und Rollups.</p>
+                    </div>
+
+                    <div class="discipline-box">
+                        <span class="mono box-index">B / DIGITAL</span>
+                        <h3>Screendesign &amp; Visuals</h3>
+                        <p>Klare digitale Gestaltungsraster, Web-Layouts und konsistente visuelle Assets für moderne Markenauftritte.</p>
+                    </div>
+
+                    <div class="discipline-box">
+                        <span class="mono box-index">C / GRAFIK</span>
+                        <h3>Illustration &amp; Form</h3>
+                        <p>Eigenständige digitale Illustrationen, Vektorgrafiken und Key-Visuals mit hohem Wiedererkennungswert.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEKTION 03: ARBEITSWEISE (KOMPAKTES ACCORDION) -->
+            <section id="arbeitsweise" class="stream-section reveal">
+                <div class="section-meta">
+                    <span class="mono">[03] PROZESS &amp; ARBEITSWEISE</span>
+                    <span class="mono">04 SCHRITTE</span>
+                </div>
+
+                <div class="minimal-accordion">
+                    <div class="acc-item">
+                        <button class="acc-trigger">
+                            <span><em class="mono">01</em> Konzeption &amp; Recherche</span>
+                            <span class="acc-icon mono">+</span>
+                        </button>
+                        <div class="acc-panel">
+                            <p>Analyse von Zielgruppe, Format und Botschaft. Entwicklung von visuellen Leitideen, Moodboards und ersten Layout-Skizzen.</p>
+                        </div>
+                    </div>
+
+                    <div class="acc-item">
+                        <button class="acc-trigger">
+                            <span><em class="mono">02</em> Typografie &amp; Gestaltung</span>
+                            <span class="acc-icon mono">+</span>
+                        </button>
+                        <div class="acc-panel">
+                            <p>Aufbau präziser Gestaltungsraster, Auswahl charakterstarker Schriften, Farbwelten und Ausarbeitung individueller Illustrationen.</p>
+                        </div>
+                    </div>
+
+                    <div class="acc-item">
+                        <button class="acc-trigger">
+                            <span><em class="mono">03</em> Reinzeichnung &amp; Druckvorstufe</span>
+                            <span class="acc-icon mono">+</span>
+                        </button>
+                        <div class="acc-panel">
+                            <p>Technisch einwandfreie Druckdaten (CMYK, Beschnitt, Farbprofile, Papier- und Materialabstimmung) für Offset- und Digitaldruck.</p>
+                        </div>
+                    </div>
+
+                    <div class="acc-item">
+                        <button class="acc-trigger">
+                            <span><em class="mono">04</em> Digitale Umsetzung</span>
+                            <span class="acc-icon mono">+</span>
+                        </button>
+                        <div class="acc-panel">
+                            <p>Medienübergreifende Adaption der Gestaltung für digitale Formate, Präsentationen und Web-Anwendungen.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEKTION 04: KONTAKT & FOOTER -->
+            <footer id="kontakt" class="stream-footer reveal">
+                <div class="section-meta">
+                    <span class="mono">[04] KONTAKT</span>
+                    <span class="mono">VERFÜGBAR FÜR PROJEKTE</span>
+                </div>
+
+                <div class="footer-cta">
+                    <h2>Interesse an einem Austausch oder weiteren Arbeitsproben?</h2>
+                    <a href="mailto:kontakt@jakob-gastell.de" class="cta-btn">
+                        <span>Nachricht senden</span>
+                        <span class="mono">↗</span>
                     </a>
                 </div>
 
-                <div class="hero-socials">
-                    <span class="social-label">Vernetzen</span>
-                    <ul>
-                        <li><a href="#" target="_blank">Behance</a></li>
-                        <li><a href="#" target="_blank">Instagram</a></li>
-                        <li><a href="#" target="_blank">LinkedIn</a></li>
-                        <li><a href="mailto:kontakt@jakob-gastell.de">E-Mail</a></li>
-                    </ul>
+                <div class="footer-end mono">
+                    <span>© 2026 JAKOB GASTELL</span>
+                    <button id="back-to-top" class="top-btn">[NACH OBEN ↑]</button>
                 </div>
-            </div>
-        </section>
+            </footer>
 
-        <!-- SCHWERPUNKTE / DISZIPLINEN (PORTFOLIO-PROFIL) -->
-        <section class="services">
-            <h2 class="section-heading reveal">Gestalterische Schwerpunkte</h2>
-            <div class="services-grid">
-                <div class="service-card reveal">
-                    <span class="service-num">01</span>
-                    <div class="divider"></div>
-                    <h3>Print &amp; Editorial</h3>
-                    <p>Konzeption, Satz und Druckvorstufe für Poster, Flyer, Broschüren und großformatige Werbemittel wie Rollups.</p>
-                </div>
+        </div>
+    </main>
 
-                <div class="service-card reveal" style="transition-delay: 0.1s;">
-                    <span class="service-num">02</span>
-                    <div class="divider"></div>
-                    <h3>Digital Design</h3>
-                    <p>Moderne Screendesigns, Social-Media-Visuals und benutzerfreundliche digitale Medien mit starker Typografie.</p>
-                </div>
-
-                <div class="service-card reveal" style="transition-delay: 0.2s;">
-                    <span class="service-num">03</span>
-                    <div class="divider"></div>
-                    <h3>Illustration</h3>
-                    <p>Individuelle digitale Illustrationen und visuelle Elemente, die Projekten einen unverwechselbaren Charakter verleihen.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- SELECTED WORK SECTION -->
-        <section class="work" id="work">
-            <div class="work-header reveal">
-                <h2 class="section-heading">Ausgewählte Arbeiten<sup>(4)</sup></h2>
-                <span class="work-sub">Ein Einblick in mein Portfolio</span>
-            </div>
-
-            <div class="work-list">
-                <a href="projekt-poster.html" class="work-item reveal">
-                    <div class="work-info">
-                        <h3>Poster-Serie</h3>
-                        <p>Typografie, Plakatgestaltung, Print</p>
-                    </div>
-                    <span class="work-year">/26</span>
-                </a>
-
-                <a href="projekt-flyer.html" class="work-item reveal">
-                    <div class="work-info">
-                        <h3>Flyer &amp; Editorial</h3>
-                        <p>Layout, Satz, Druckvorstufe</p>
-                    </div>
-                    <span class="work-year">/26</span>
-                </a>
-
-                <a href="projekt-rollup.html" class="work-item reveal">
-                    <div class="work-info">
-                        <h3>Rollup &amp; Messeauftritt</h3>
-                        <p>Großformatdruck, Markenauftritt, Print</p>
-                    </div>
-                    <span class="work-year">/25</span>
-                </a>
-
-                <a href="projekt-illustrationen.html" class="work-item reveal">
-                    <div class="work-info">
-                        <h3>Illustrationen</h3>
-                        <p>Digitale Illustration, Charakter &amp; Grafik</p>
-                    </div>
-                    <span class="work-year">/25</span>
-                </a>
-            </div>
-
-            <div class="more-work reveal">
-                <h4>Interesse an weiteren Arbeitsproben?</h4>
-                <p>Schreib mir gerne direkt an <a href="mailto:kontakt@jakob-gastell.de">kontakt@jakob-gastell.de</a></p>
-            </div>
-        </section>
-
-        <!-- PROCESS SECTION -->
-        <section class="process" id="process">
-            <div class="process-left reveal">
-                <h2>Meine Arbeitsweise</h2>
-                <p>
-                    Gutes Design entsteht durch Struktur und Liebe zum Detail. Von der ersten Ideenfindung über die gestalterische Ausarbeitung bis zur finalen Reinzeichnung begleite ich jedes Projekt präzise und zuverlässig.
-                </p>
-            </div>
-
-            <div class="process-right reveal">
-                <div class="accordion-item">
-                    <button class="accordion-header">
-                        <span><small>01.</small> Konzeption &amp; Ideenfindung</span>
-                        <span class="plus">+</span>
-                    </button>
-                    <div class="accordion-content">
-                        <p>Analyse von Zielgruppe und Botschaft, Recherche, Moodboards und erste gestalterische Skizzen als Fundament für ein stimmiges Konzept.</p>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <button class="accordion-header">
-                        <span><small>02.</small> Gestaltung &amp; Layout</span>
-                        <span class="plus">+</span>
-                    </button>
-                    <div class="accordion-content">
-                        <p>Ausarbeitung von Typografie, Farbwelt, Raster und individuellen Illustrationen für ein klares und ausdrucksstarkes visuelles Erscheinungsbild.</p>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <button class="accordion-header">
-                        <span><small>03.</small> Reinzeichnung &amp; Druckvorstufe</span>
-                        <span class="plus">+</span>
-                    </button>
-                    <div class="accordion-content">
-                        <p>Saubere Aufbereitung der Daten für den Offset- und Digitaldruck – inklusive Farbmanagement, Beschnitt und passender Materialwahl.</p>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <button class="accordion-header">
-                        <span><small>04.</small> Digitale Adaption</span>
-                        <span class="plus">+</span>
-                    </button>
-                    <div class="accordion-content">
-                        <p>Übertragung der Gestaltung auf digitale Formate, Web-Grafiken und Social-Media-Kanäle für einen medienübergreifenden Auftritt.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA / CONTACT FOOTER -->
-        <footer class="footer" id="contact">
-            <div class="cta-block reveal">
-                <h2 class="cta-title">
-                    <span class="avatar-placeholder">JG</span>
-                    Lust auf einen Austausch zu Projekten, Ideen oder einer Zusammenarbeit?
-                </h2>
-                <div class="cta-action">
-                    <a href="mailto:kontakt@jakob-gastell.de" class="btn-pill">
-                        Nachricht schreiben <span class="arrow">→</span>
-                    </a>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p class="copyright">© 2026 Jakob Gastell. Alle Rechte vorbehalten.</p>
-                <div class="footer-socials">
-                    <a href="#" target="_blank">Behance</a>
-                    <a href="#" target="_blank">Instagram</a>
-                    <a href="#" target="_blank">LinkedIn</a>
-                    <a href="mailto:kontakt@jakob-gastell.de">E-Mail</a>
-                </div>
-                <button id="back-to-top" class="back-top">Nach oben ↑</button>
-            </div>
-        </footer>
+    <!-- SCHWEBENDE PROJEKT-VORSCHAU (DESKTOP HOVER) -->
+    <div id="floating-preview" class="floating-preview">
+        <div class="preview-card">
+            <span class="mono preview-tag">VORSCHAU</span>
+            <p id="preview-title">Projekt</p>
+        </div>
     </div>
 
     <script src="js/script.js"></script>
