@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Fortschritt zwischen 0 (Slide 1) und 1 (Slide 2)
         let progress = -rect.top / scrollableDistance;
-        progress = Math.max(0, Math.min(1, progress));
+        progress = Math.max(0, Math.min(1, progress)); 
 
         // Verschiebt die 200vw breite Spur um maximal -100vw nach links (Slide 2 kommt von rechts)
         const translateX = -progress * 100;
