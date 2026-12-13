@@ -141,37 +141,38 @@ body.dark-mode .topbar {
 /* =========================================
    HORIZONTALE SCROLL-STAGE (2 SLIDES)
    ========================================= */
-.horizontal-scroll-wrapper {
-    position: relative;
-    height: 360vh; /* Höherer Wert = langsamerer, ruhigerer Swipe beim Scrollen */
-}
+    /* NATIVES, RUCKELFREIES TOUCH-SWIPEN AUF DEM SMARTPHONE */
+    .horizontal-scroll-wrapper {
+        height: 100svh;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* Firefox */
+    }
 
-.horizontal-sticky {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    width: 100%;
-    overflow: hidden;
-    background-color: var(--bg);
-    transition: background-color 0.4s ease;
-}
+    .horizontal-scroll-wrapper::-webkit-scrollbar {
+        display: none; /* Safari & Chrome */
+    }
 
-.horizontal-track {
-    display: flex;
-    width: 200vw;
-    height: 100vh;
-    will-change: transform;
-}
+    .horizontal-sticky {
+        position: relative;
+        height: 100svh;
+        width: 200vw;
+        overflow: visible;
+    }
 
-.h-slide {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    flex-shrink: 0;
-    background-color: var(--bg);
-    color: var(--text);
-    transition: background-color 0.4s ease, color 0.4s ease;
-}
+    .horizontal-track {
+        width: 200vw;
+        height: 100svh;
+        transform: none !important;
+    }
+
+    .h-slide {
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
 
 /* SLIDE 1: ZITAT ZENTRIERT (OHNE BLAUE UNTERSTREICHUNG) */
 .slide-quote {
