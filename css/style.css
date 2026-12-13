@@ -676,4 +676,37 @@ a {
     .legal-modal-box {
         padding: 22px;
     }
+
+   /* =========================================
+   SCROLL TEXT ANIMATIONEN
+   ========================================= */
+/* 1. Wort-für-Wort Scroll-Highlight */
+.scroll-highlight .word {
+    opacity: 0.22;
+    transition: opacity 0.15s ease-out;
+}
+
+.scroll-highlight .word.active {
+    opacity: 1;
+}
+
+/* 2. Editorial Headline Line-Reveal */
+.headline-reveal {
+    overflow: hidden;
+    display: block;
+}
+
+.headline-reveal-inner {
+    display: block;
+    transform: translateY(105%);
+    letter-spacing: 0.02em;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                letter-spacing 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.headline-reveal.visible .headline-reveal-inner {
+    transform: translateY(0);
+    letter-spacing: -0.035em;
+}
+
 }
