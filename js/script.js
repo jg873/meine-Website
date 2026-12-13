@@ -1,26 +1,47 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    // 1. HORIZONTALER SWIPE VON SLIDE 1 (ZITAT) ZU SLIDE 2 (JAKOB GASTELL) + NAVBAR EINBLENDEN
+        // 1. HORIZONTALER SWIPE (DESKTOP: SCROLL-TRACK / MOBILE: NATIVES TOUCH-SWIPE)
     const hWrapper = document.querySelector('.horizontal-scroll-wrapper');
     const hTrack = document.getElementById('horizontal-track');
     const navbar = document.getElementById('main-navbar');
 
-    const handleHorizontalScroll = () => {
-        if (!hWrapper || !hTrack) return;
+    let targetProgress = 0;
+    let currentProgress = 0;
+    let cachedScrollableDistance = 1;
+    let lastWidth = window.innerWidth;
 
+    const isMobile = () => window.innerWidth <= 768;
+
+    const measureDimensions = () => {
+        if (!hWrapper) return;
+        const stickyEl = hWrapper.querySelector('.horizontal-sticky');
+        const stickyHeight = stickyEl ? stickyEl.offsetHeight : window.innerHeight;
+        cachedScrollableDistance = Math.max(1, hWrapper.offsetHeight - stickyHeight);
+    };
+
+    const updateTargetScroll = () => {
+        if (!hWrapper) return;
         const rect = hWrapper.getBoundingClientRect();
-        const scrollableDistance = hWrapper.offsetHeight - window.innerHeight;
-        
-        // Fortschritt zwischen 0 (Slide 1) und 1 (Slide 2)
-        let progress = -rect.top / scrollableDistance;
-        progress = Math.max(0, Math.min(1, progress)); 
 
-        // Verschiebt die 200vw breite Spur um maximal -100vw nach links (Slide 2 kommt von rechts)
-        const translateX = -progress * 100;
-        hTrack.style.transform = `translate3d(${translateX}vw, 0, 0)`;
+        if (isMobile()) {
+            // Auf dem Handy: Navbar einblenden, sobald man nach unten aus dem Hero scrollt
+            if (rect.bottom <= window.innerHeight * 0.25) {
+                navbar.classList.add('visible');
+                navbar.setAttribute('aria-hidden', 'false');
+            } else {
+                navbar.classList.remove('visible');
+                navbar.setAttribute('aria-hidden', 'true');
+            }
+            return;
+        }
 
-        // Navigationsleiste einblenden, sobald Slide 2 abgeschlossen ist und man nach unten scrollt
-        if (rect.bottom <= window.innerHeight * 0.85) {
+        let raw = -rect.top / cachedScrollableDistance;
+        targetProgress = Math.max(0, Math.min(1, raw));
+
+        const stickyEl = hWrapper.querySelector('.horizontal-sticky');
+        const stickyHeight = stickyEl ? stickyEl.offsetHeight : window.innerHeight;
+
+        if (rect.bottom <= stickyHeight * 0.88) {
             navbar.classList.add('visible');
             navbar.setAttribute('aria-hidden', 'false');
         } else {
@@ -29,9 +50,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    window.addEventListener('scroll', handleHorizontalScroll, { passive: true });
-    window.addEventListener('resize', handleHorizontalScroll);
-    handleHorizontalScroll();
+    const animateHorizontalTrack = () => {
+        if (hTrack && !isMobile()) {
+            currentProgress += (targetProgress - currentProgress) * 0.14;
+            if (Math.abs(targetProgress - currentProgress) < 0.0005) {
+                currentProgress = targetProgress;
+            }
+            const translateX = -currentProgress * 100;
+            hTrack.style.transform = `translate3d(${translateX}vw, 0, 0)`;
+        }
+        requestAnimationFrame(animateHorizontalTrack);
+    };
+
+    measureDimensions();
+    updateTargetScroll();
+    currentProgress = targetProgress;
+    requestAnimationFrame(animateHorizontalTrack);
+
+    window.addEventListener('scroll', updateTargetScroll, { passive: true });
+    window.addEventListener('resize', () => {
+        if (window.innerWidth !== lastWidth) {
+            lastWidth = window.innerWidth;
+            measureDimensions();
+        }
+        updateTargetScroll();
+    });
 
     // 2. SCROLL REVEAL FÜR UNTERE INHALTE
     const revealEls = document.querySelectorAll('.reveal');
