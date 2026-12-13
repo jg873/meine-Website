@@ -1,26 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    // 1. HORIZONTALES SCROLLEN DER 3 START-SLIDES + EINBLENDEN DER NAVIGATION
-    const hWrapper = document.querySelector('.horizontal-scroll-wrapper');
-    const hTrack = document.getElementById('horizontal-track');
+    // 1. NAVIGATIONSLEISTE BEIM SCROLLEN EINBLENDEN
+    const heroSection = document.getElementById('start');
     const navbar = document.getElementById('main-navbar');
 
-    const handleHorizontalScroll = () => {
-        if (!hWrapper || !hTrack) return;
-
-        const rect = hWrapper.getBoundingClientRect();
-        const scrollableDistance = hWrapper.offsetHeight - window.innerHeight;
+    const handleNavbarVisibility = () => {
+        if (!heroSection || !navbar) return;
+        const rect = heroSection.getBoundingClientRect();
         
-        // Fortschritt zwischen 0 (Slide 1) und 1 (Slide 3)
-        let progress = -rect.top / scrollableDistance;
-        progress = Math.max(0, Math.min(1, progress));
-
-        // Verschiebt die 300vw breite Spur um maximal -200vw nach links
-        const translateX = -progress * 200;
-        hTrack.style.transform = `translate3d(${translateX}vw, 0, 0)`;
-
-        // Navigationsleiste einblenden, sobald Slide 3 erreicht ist und man weiter nach unten scrollt
-        if (rect.bottom <= window.innerHeight * 0.85) {
+        // Sobald man über 65% der Startseite hinweggescrollt ist, blendet die Leiste ein
+        if (rect.bottom <= window.innerHeight * 0.35) {
             navbar.classList.add('visible');
             navbar.setAttribute('aria-hidden', 'false');
         } else {
@@ -29,9 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    window.addEventListener('scroll', handleHorizontalScroll, { passive: true });
-    window.addEventListener('resize', handleHorizontalScroll);
-    handleHorizontalScroll();
+    window.addEventListener('scroll', handleNavbarVisibility, { passive: true });
+    handleNavbarVisibility();
 
     // 2. SCROLL REVEAL FÜR UNTERE INHALTE
     const revealEls = document.querySelectorAll('.reveal');
@@ -42,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
 
     revealEls.forEach(el => observer.observe(el));
 
