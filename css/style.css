@@ -1,14 +1,14 @@
 /* =========================================
-   DESIGN TOKENS (SWISS EDITORIAL MINIMAL)
+   DESIGN TOKENS
    ========================================= */
 :root {
-    --bg: #FAFAFA;
-    --surface: #F2F2F2;
+    --bg: #FFFFFF;
+    --surface: #F5F5F5;
     --text: #111111;
     --text-muted: #6E6E6E;
-    --border: #E2E2E2;
+    --border: #E5E5E5;
     --accent: #111111;
-    --accent-inv: #FAFAFA;
+    --accent-inv: #FFFFFF;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -43,6 +43,7 @@ body {
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.4s ease, color 0.4s ease;
+    overflow-x: clip;
 }
 
 .mono {
@@ -58,135 +59,202 @@ a {
 }
 
 /* =========================================
-   TOPBAR
+   TOPBAR (BLENDET ERST NACH DEN SLIDES EIN)
    ========================================= */
 .topbar {
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 50;
-    background-color: var(--bg);
-    border-bottom: 1px solid var(--border);
-    transition: background-color 0.4s ease, border-color 0.4s ease;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.55s var(--ease), opacity 0.45s ease, background-color 0.4s ease;
+}
+
+body.dark-mode .topbar {
+    background-color: rgba(13, 13, 13, 0.92);
+}
+
+.topbar.visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .topbar-inner {
-    max-width: 1040px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 18px 32px;
+    padding: 24px 32px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 500;
-    font-size: 0.92rem;
-    letter-spacing: -0.01em;
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: var(--text);
+    position: relative;
 }
 
 .top-nav {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 36px;
 }
 
 .nav-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.84rem;
-    color: var(--text-muted);
-    transition: color 0.25s ease;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    transition: opacity 0.25s ease;
 }
 
 .nav-item:hover {
-    color: var(--text);
-}
-
-.topbar-meta {
-    display: flex;
-    align-items: center;
-    color: var(--text-muted);
+    opacity: 0.55;
 }
 
 .theme-switch {
+    position: absolute;
+    right: 32px;
     background: none;
     border: none;
-    color: var(--text);
+    color: var(--text-muted);
     cursor: pointer;
     padding: 4px 0;
 }
 
+.theme-switch:hover {
+    color: var(--text);
+}
+
 /* =========================================
-   SINGLE COLUMN LAYOUT
+   HORIZONTALE SCROLL-STAGE (3 SLIDES)
    ========================================= */
+.horizontal-scroll-wrapper {
+    position: relative;
+    height: 300vh; /* Steuert die Scroll-Länge für die 3 Slides */
+}
+
+.horizontal-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.horizontal-track {
+    display: flex;
+    width: 300vw;
+    height: 100vh;
+    will-change: transform;
+}
+
+.h-slide {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 7vw 10vh;
+    background-size: cover;
+    background-position: center;
+}
+
+/* SLIDE 1: WEISSER HINTERGRUND + NAME & BERUF */
+.slide-intro {
+    background-color: #FFFFFF;
+    color: #111111;
+}
+
+.slide-kicker {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    font-weight: 400;
+    color: #222222;
+    margin-bottom: 14px;
+}
+
+.slide-serif-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.8rem, 6vw, 5.4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+.scroll-hint {
+    position: absolute;
+    right: 7vw;
+    bottom: 10vh;
+    color: #777777;
+}
+
+/* SLIDE 2: DIGITAL & */
+.slide-digital {
+    background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=2000&q=85');
+}
+
+/* SLIDE 3: PRINT */
+.slide-print {
+    background-image: url('https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?auto=format&fit=crop&w=2000&q=85');
+}
+
+.slide-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+.slide-caption {
+    position: relative;
+    z-index: 2;
+}
+
+.slide-caption-light {
+    color: #FFFFFF;
+}
+
+/* =========================================
+   VERTIKALER CONTENT-BEREICH (AB ANHANG 2)
+   ========================================= */
+.vertical-content {
+    position: relative;
+    z-index: 10;
+    background-color: var(--bg);
+    transition: background-color 0.4s ease;
+}
+
 .single-column-layout {
     max-width: 1040px;
     margin: 0 auto;
     padding: 0 32px 80px;
 }
 
-/* VOLLBILD-HERO: NUR NAME, TITEL & TEXT */
-.hero-section {
-    min-height: calc(100vh - 61px);
+/* INTRO STATEMENT (WIE IN ANHANG 2 UNTEN LINKS) */
+.statement-section {
+    min-height: 85vh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 40px 0 80px;
-    margin-bottom: 80px;
+    align-items: center;
+    padding: 120px 0 80px;
 }
 
-.label-tag {
-    color: var(--text-muted);
-    margin-bottom: 24px;
-}
-
-.hero-headline {
-    font-size: clamp(2.6rem, 6.2vw, 4.9rem);
+.statement-text {
+    font-size: clamp(1.5rem, 3.1vw, 2.55rem);
     font-weight: 400;
-    line-height: 1.06;
-    letter-spacing: -0.04em;
-    max-width: 840px;
-    margin-bottom: 32px;
-}
-
-.bio-text {
-    font-size: clamp(1.1rem, 2vw, 1.35rem);
-    color: var(--text-muted);
-    line-height: 1.55;
-    letter-spacing: -0.015em;
-    max-width: 680px;
-}
-
-.hero-fade {
-    opacity: 0;
-    transform: translateY(16px);
-    animation: heroFadeIn 0.9s var(--ease) 0.25s forwards;
-}
-
-@keyframes heroFadeIn {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    line-height: 1.32;
+    letter-spacing: -0.025em;
+    max-width: 780px;
+    color: var(--text);
 }
 
 /* =========================================
-   SEKTIONEN UNTEREINANDER
+   WEITERE SEKTIONEN
    ========================================= */
 .stream-section {
     margin-bottom: 130px;
-    scroll-margin-top: 90px;
+    scroll-margin-top: 100px;
 }
 
 .section-meta {
@@ -519,8 +587,8 @@ a {
    ========================================= */
 .reveal {
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    transform: translateY(36px);
+    transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
 }
 
 .reveal.visible {
@@ -537,65 +605,61 @@ a {
     opacity: 1;
 }
 
-.headline-reveal {
-    overflow: hidden;
-    display: block;
-}
-
-.headline-reveal-inner {
-    display: block;
-    transform: translateY(105%);
-    letter-spacing: 0.02em;
-    transition: transform 0.9s var(--ease), letter-spacing 0.9s var(--ease);
-}
-
-.headline-reveal.visible .headline-reveal-inner {
-    transform: translateY(0);
-    letter-spacing: -0.04em;
-}
-
 /* =========================================
-   RESPONSIVE DESIGN (TABLET & MOBILE)
+   RESPONSIVE DESIGN (SMARTPHONE & TABLET)
    ========================================= */
 @media (max-width: 768px) {
-    .topbar-inner,
+    .topbar-inner {
+        padding: 16px 20px;
+        justify-content: space-between;
+    }
+
+    .top-nav {
+        gap: 18px;
+    }
+
+    .nav-item {
+        font-size: 0.85rem;
+    }
+
+    .theme-switch {
+        position: static;
+        padding: 6px 0;
+    }
+
+    .h-slide {
+        padding: 0 24px 12vh;
+    }
+
+    .slide-serif-title {
+        font-size: 2.5rem;
+    }
+
+    .scroll-hint {
+        right: 24px;
+        bottom: 4vh;
+    }
+
     .single-column-layout {
         padding-left: 20px;
         padding-right: 20px;
     }
 
-    .topbar-inner {
-        padding-top: 14px;
-        padding-bottom: 14px;
+    .statement-section {
+        min-height: 70vh;
+        padding: 80px 0 40px;
     }
 
-    .theme-switch {
-        padding: 8px 4px;
-    }
-
-    .hide-mobile,
-    .project-cat {
-        display: none;
-    }
-
-    .hero-section {
-        min-height: calc(100svh - 53px);
-        padding: 24px 0 60px;
-        margin-bottom: 48px;
-    }
-
-    .hero-headline {
-        font-size: 2.15rem;
-        line-height: 1.12;
-        margin-bottom: 24px;
-    }
-
-    .bio-text {
-        font-size: 1rem;
+    .statement-text {
+        font-size: 1.35rem;
     }
 
     .stream-section {
         margin-bottom: 84px;
+    }
+
+    .project-cat {
+        display: none;
     }
 
     .project-row {
@@ -640,10 +704,6 @@ a {
         font-size: 0.85rem;
     }
 
-    .footer-cta {
-        padding: 12px 0 48px;
-    }
-
     .cta-btn {
         width: 100%;
         justify-content: space-between;
@@ -652,14 +712,5 @@ a {
     .footer-end {
         flex-direction: column;
         gap: 24px;
-    }
-
-    .legal-btn,
-    .top-btn {
-        padding: 6px 0;
-    }
-
-    .legal-modal-box {
-        padding: 22px;
     }
 }
