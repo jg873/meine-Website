@@ -2,13 +2,13 @@
    DESIGN TOKENS
    ========================================= */
 :root {
-    --bg: #FFFFFF;
-    --surface: #F5F5F5;
+    --bg: #FAFAFA;
+    --surface: #F2F2F2;
     --text: #111111;
     --text-muted: #6E6E6E;
-    --border: #E5E5E5;
+    --border: #E2E2E2;
     --accent: #111111;
-    --accent-inv: #FFFFFF;
+    --accent-inv: #FAFAFA;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -43,7 +43,6 @@ body {
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.4s ease, color 0.4s ease;
-    overflow-x: clip;
 }
 
 .mono {
@@ -59,7 +58,7 @@ a {
 }
 
 /* =========================================
-   TOPBAR (BLENDET ERST NACH DEN SLIDES EIN)
+   TOPBAR (BLENDET ERST BEIM SCROLLEN EIN)
    ========================================= */
 .topbar {
     position: fixed;
@@ -67,16 +66,17 @@ a {
     left: 0;
     right: 0;
     z-index: 100;
-    background-color: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
+    background-color: rgba(250, 250, 250, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
     transform: translateY(-100%);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.55s var(--ease), opacity 0.45s ease, background-color 0.4s ease;
+    transition: transform 0.5s var(--ease), opacity 0.4s ease, background-color 0.4s ease;
 }
 
 body.dark-mode .topbar {
-    background-color: rgba(13, 13, 13, 0.92);
+    background-color: rgba(13, 13, 13, 0.9);
 }
 
 .topbar.visible {
@@ -86,142 +86,165 @@ body.dark-mode .topbar {
 }
 
 .topbar-inner {
-    max-width: 1120px;
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 24px 32px;
+    padding: 18px 32px;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    position: relative;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    letter-spacing: -0.01em;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--text);
 }
 
 .top-nav {
     display: flex;
     align-items: center;
-    gap: 36px;
+    gap: 28px;
 }
 
 .nav-item {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--text);
-    transition: opacity 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    transition: color 0.25s ease;
 }
 
 .nav-item:hover {
-    opacity: 0.55;
+    color: var(--text);
 }
 
 .theme-switch {
-    position: absolute;
-    right: 32px;
     background: none;
     border: none;
-    color: var(--text-muted);
+    color: var(--text);
     cursor: pointer;
     padding: 4px 0;
 }
 
-.theme-switch:hover {
-    color: var(--text);
-}
-
 /* =========================================
-   HORIZONTALE SCROLL-STAGE (3 SLIDES)
+   STARTSEITE (VOLLBILD MIT HINTERGRUNDBILD)
    ========================================= */
-.horizontal-scroll-wrapper {
+.hero-fullscreen {
     position: relative;
-    height: 300vh; /* Steuert die Scroll-Länge für die 3 Slides */
-}
-
-.horizontal-sticky {
-    position: sticky;
-    top: 0;
-    height: 100vh;
+    min-height: 100vh;
     width: 100%;
-    overflow: hidden;
-}
-
-.horizontal-track {
-    display: flex;
-    width: 300vw;
-    height: 100vh;
-    will-change: transform;
-}
-
-.h-slide {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    flex-shrink: 0;
     display: flex;
     align-items: flex-end;
-    padding: 0 7vw 10vh;
+    padding: 0 32px 11vh;
+    color: #FFFFFF;
+
+    /* =========================================================================
+       HIER DEIN HINTERGRUNDBILD EINFÜGEN:
+       Lade dein Bild in GitHub hoch (z. B. in einen Ordner "images/hero.jpg")
+       und ersetze die URL unten durch: url('../images/hero.jpg')
+       ========================================================================= */
+    background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=2000&q=85');
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
 }
 
-/* SLIDE 1: WEISSER HINTERGRUND + NAME & BERUF */
-.slide-intro {
-    background-color: #FFFFFF;
-    color: #111111;
+/* Abdunkelung über dem Bild für optimale Lesbarkeit der weißen Schrift */
+.hero-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.78) 0%,
+        rgba(0, 0, 0, 0.42) 55%,
+        rgba(0, 0, 0, 0.28) 100%
+    );
+    z-index: 1;
 }
 
-.slide-kicker {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: clamp(1rem, 1.4vw, 1.25rem);
+.hero-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1040px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.hero-name {
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
     font-weight: 400;
-    color: #222222;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.85);
     margin-bottom: 14px;
 }
 
-.slide-serif-title {
+.hero-title {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(2.8rem, 6vw, 5.4rem);
+    font-size: clamp(2.6rem, 6vw, 5rem);
     font-weight: 700;
-    line-height: 1.05;
+    line-height: 1.06;
     letter-spacing: -0.02em;
+    max-width: 820px;
+    margin-bottom: 28px;
 }
 
-.scroll-hint {
+.hero-text {
+    font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 660px;
+}
+
+.scroll-indicator {
     position: absolute;
-    right: 7vw;
-    bottom: 10vh;
-    color: #777777;
-}
-
-/* SLIDE 2: DIGITAL & */
-.slide-digital {
-    background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=2000&q=85');
-}
-
-/* SLIDE 3: PRINT */
-.slide-print {
-    background-image: url('https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?auto=format&fit=crop&w=2000&q=85');
-}
-
-.slide-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0.25) 100%);
-}
-
-.slide-caption {
-    position: relative;
+    right: 32px;
+    bottom: 32px;
     z-index: 2;
+    color: rgba(255, 255, 255, 0.65);
 }
 
-.slide-caption-light {
-    color: #FFFFFF;
+/* Sanfte Start-Animation für Name, Titel & Text */
+.hero-anim {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUpHero 0.9s var(--ease) 0.1s forwards;
+}
+
+.hero-anim-delay-1 {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUpHero 0.9s var(--ease) 0.25s forwards;
+}
+
+.hero-anim-delay-2 {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUpHero 0.9s var(--ease) 0.4s forwards;
+}
+
+@keyframes fadeUpHero {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* =========================================
-   VERTIKALER CONTENT-BEREICH (AB ANHANG 2)
+   HAUPT-CONTENT UNTERHALB DER STARTSEITE
    ========================================= */
-.vertical-content {
-    position: relative;
-    z-index: 10;
+.main-content {
     background-color: var(--bg);
     transition: background-color 0.4s ease;
 }
@@ -229,29 +252,9 @@ body.dark-mode .topbar {
 .single-column-layout {
     max-width: 1040px;
     margin: 0 auto;
-    padding: 0 32px 80px;
+    padding: 120px 32px 80px;
 }
 
-/* INTRO STATEMENT (WIE IN ANHANG 2 UNTEN LINKS) */
-.statement-section {
-    min-height: 85vh;
-    display: flex;
-    align-items: center;
-    padding: 120px 0 80px;
-}
-
-.statement-text {
-    font-size: clamp(1.5rem, 3.1vw, 2.55rem);
-    font-weight: 400;
-    line-height: 1.32;
-    letter-spacing: -0.025em;
-    max-width: 780px;
-    color: var(--text);
-}
-
-/* =========================================
-   WEITERE SEKTIONEN
-   ========================================= */
 .stream-section {
     margin-bottom: 130px;
     scroll-margin-top: 100px;
@@ -587,8 +590,8 @@ body.dark-mode .topbar {
    ========================================= */
 .reveal {
     opacity: 0;
-    transform: translateY(36px);
-    transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+    transform: translateY(32px);
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
 }
 
 .reveal.visible {
@@ -609,57 +612,47 @@ body.dark-mode .topbar {
    RESPONSIVE DESIGN (SMARTPHONE & TABLET)
    ========================================= */
 @media (max-width: 768px) {
-    .topbar-inner {
-        padding: 16px 20px;
-        justify-content: space-between;
-    }
-
-    .top-nav {
-        gap: 18px;
-    }
-
-    .nav-item {
-        font-size: 0.85rem;
-    }
-
-    .theme-switch {
-        position: static;
-        padding: 6px 0;
-    }
-
-    .h-slide {
-        padding: 0 24px 12vh;
-    }
-
-    .slide-serif-title {
-        font-size: 2.5rem;
-    }
-
-    .scroll-hint {
-        right: 24px;
-        bottom: 4vh;
-    }
-
+    .topbar-inner,
     .single-column-layout {
         padding-left: 20px;
         padding-right: 20px;
     }
 
-    .statement-section {
-        min-height: 70vh;
-        padding: 80px 0 40px;
+    .topbar-inner {
+        padding-top: 14px;
+        padding-bottom: 14px;
     }
 
-    .statement-text {
-        font-size: 1.35rem;
+    .hide-mobile,
+    .project-cat {
+        display: none;
+    }
+
+    .hero-fullscreen {
+        min-height: 100svh;
+        padding: 0 20px 10vh;
+    }
+
+    .hero-title {
+        font-size: 2.35rem;
+        margin-bottom: 20px;
+    }
+
+    .hero-text {
+        font-size: 1rem;
+    }
+
+    .scroll-indicator {
+        right: 20px;
+        bottom: 20px;
+    }
+
+    .single-column-layout {
+        padding-top: 80px;
     }
 
     .stream-section {
         margin-bottom: 84px;
-    }
-
-    .project-cat {
-        display: none;
     }
 
     .project-row {
