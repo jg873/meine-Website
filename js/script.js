@@ -1,7 +1,40 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    // 1. Scroll Reveal Animation (inkl. Editorial Headlines)
-    const revealEls = document.querySelectorAll('.reveal, .headline-reveal');
+    // 1. HORIZONTALES SCROLLEN DER 3 START-SLIDES + EINBLENDEN DER NAVIGATION
+    const hWrapper = document.querySelector('.horizontal-scroll-wrapper');
+    const hTrack = document.getElementById('horizontal-track');
+    const navbar = document.getElementById('main-navbar');
+
+    const handleHorizontalScroll = () => {
+        if (!hWrapper || !hTrack) return;
+
+        const rect = hWrapper.getBoundingClientRect();
+        const scrollableDistance = hWrapper.offsetHeight - window.innerHeight;
+        
+        // Fortschritt zwischen 0 (Slide 1) und 1 (Slide 3)
+        let progress = -rect.top / scrollableDistance;
+        progress = Math.max(0, Math.min(1, progress));
+
+        // Verschiebt die 300vw breite Spur um maximal -200vw nach links
+        const translateX = -progress * 200;
+        hTrack.style.transform = `translate3d(${translateX}vw, 0, 0)`;
+
+        // Navigationsleiste einblenden, sobald Slide 3 erreicht ist und man weiter nach unten scrollt
+        if (rect.bottom <= window.innerHeight * 0.85) {
+            navbar.classList.add('visible');
+            navbar.setAttribute('aria-hidden', 'false');
+        } else {
+            navbar.classList.remove('visible');
+            navbar.setAttribute('aria-hidden', 'true');
+        }
+    };
+
+    window.addEventListener('scroll', handleHorizontalScroll, { passive: true });
+    window.addEventListener('resize', handleHorizontalScroll);
+    handleHorizontalScroll();
+
+    // 2. SCROLL REVEAL FÜR UNTERE INHALTE
+    const revealEls = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -9,11 +42,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.12 });
 
     revealEls.forEach(el => observer.observe(el));
 
-    // 2. Scroll-Text-Animation: Wort-für-Wort-Aufhellen beim Scrollen
+    // 3. WORT-FÜR-WORT SCROLL-HIGHLIGHT
     const highlightBlocks = document.querySelectorAll('.scroll-highlight');
     highlightBlocks.forEach(block => {
         const words = block.textContent.trim().split(/\s+/);
@@ -27,9 +60,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const rect = block.getBoundingClientRect();
             const wordSpans = block.querySelectorAll('.word');
             
-            // Startet wenn der Text im unteren Bildschirmbereich erscheint, endet im oberen Drittel
             const start = windowHeight * 0.85;
-            const end = windowHeight * 0.25;
+            const end = windowHeight * 0.3;
             let progress = (start - rect.top) / (start - end);
             progress = Math.max(0, Math.min(1, progress));
 
@@ -45,9 +77,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.addEventListener('scroll', updateScrollText, { passive: true });
-    updateScrollText(); // Direkt beim Laden einmal ausführen
+    updateScrollText();
 
-    // 3. Minimal Accordion
+    // 4. MINIMAL ACCORDION
     const triggers = document.querySelectorAll('.acc-trigger');
     triggers.forEach(trigger => {
         trigger.addEventListener('click', () => {
@@ -67,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 4. Dark / Light Mode Toggle
+    // 5. DARK / LIGHT MODE TOGGLE
     const themeToggle = document.getElementById('theme-toggle');
     const themeText = document.getElementById('theme-text');
 
@@ -77,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
         themeText.textContent = isDark ? '[LIGHT]' : '[DARK]';
     });
 
-    // 5. Impressum & Datenschutz Modal
+    // 6. IMPRESSUM & DATENSCHUTZ MODAL
     const legalModal = document.getElementById('legal-modal');
     const legalTitle = document.getElementById('legal-modal-title');
     const legalClose = document.getElementById('legal-modal-close');
@@ -110,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 6. Back to Top
+    // 7. BACK TO TOP
     document.getElementById('back-to-top').addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
