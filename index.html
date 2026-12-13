@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jakob Gastell — Mediengestalter Digital & Print</title>
-    <!-- Fonts passend zu deinen Screenshots: Anton (für Display-Headlines), Teko (für schlanke Fließtexte) + Plus Jakarta Sans & JetBrains Mono -->
+    <!-- Moderne Editorial Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Teko:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- VERSTECKTE NAVIGATIONSLEISTE (BLENDET ERST NACH DEN 2 START-SLIDES EIN) -->
+    <!-- VERSTECKTE NAVIGATIONSLEISTE (BLENDET ERST BEIM SCROLLEN EIN) -->
     <header id="main-navbar" class="topbar" aria-hidden="true">
-        <div class="topbar-inner"> 
+        <div class="topbar-inner">
             <a href="#start" class="brand">
                 <span class="status-dot"></span>
                 <span>Jakob Gastell</span>
@@ -34,45 +34,32 @@
     </header>
 
     <!-- =========================================================
-         HORIZONTALE SCROLL-STAGE (2 SLIDES: ZITAT -> JAKOB GASTELL)
+         STARTBEREICH (100% VOLLBILD MIT DEINEM HINTERGRUNDBILD)
+         NUR NAME, TITEL & TEXT
          ========================================================= -->
-    <section id="start" class="horizontal-scroll-wrapper">
-        <div class="horizontal-sticky">
-            <div id="horizontal-track" class="horizontal-track">
-                
-                <!-- SLIDE 1: STEVE JOBS ZITAT (MITTIG) -->
-                <div class="h-slide slide-quote">
-                    <div class="quote-box">
-                        <blockquote class="quote-display">
-                            <span>„DESIGN IS NOT JUST WHAT IT</span><br>
-                            <span>LOOKS LIKE AND FEELS LIKE.</span><br>
-                            <span>DESIGN IS HOW IT WORKS.“</span>
-                        </blockquote>
-                        <p class="quote-author">-Steve Jobs</p>
-                    </div>
-                    <span class="scroll-hint mono">SCROLLEN ↓</span>
-                </div>
+    <section id="start" class="hero-fullscreen">
+        <!-- Dunkler Verlauf über dem Hintergrundbild, damit die Schrift immer perfekt lesbar ist -->
+        <div class="hero-bg-overlay"></div>
 
-                <!-- SLIDE 2: JAKOB GASTELL + INTRO-TEXT (LINKS UNTEN) -->
-                <div class="h-slide slide-intro">
-                    <div class="intro-box">
-                        <h1 class="intro-display-name">JAKOB GASTELL</h1>
-                        <p class="intro-sub">Mediengestalter Digital und Print</p>
-                        <p class="intro-desc">
-                            Fokus auf reduzierte Typografie, durchdachte Printmedien und moderne visuelle Konzepte<br>
-                            – vom ersten Entwurf bis zur finalen Reinzeichnung.
-                        </p>
-                    </div>
-                </div>
+        <div class="hero-container">
+            <p class="hero-name hero-anim">Jakob Gastell</p>
+            
+            <h1 class="hero-title hero-anim-delay-1">
+                Mediengestalter für Digital &amp; Print.
+            </h1>
 
-            </div>
+            <p class="hero-text hero-anim-delay-2">
+                Fokus auf reduzierte Typografie, durchdachte Printmedien und zeitgemäße visuelle Konzepte — vom ersten Entwurf bis zur finalen Reinzeichnung.
+            </p>
         </div>
+
+        <span class="scroll-indicator mono">SCROLLEN ↓</span>
     </section>
 
     <!-- =========================================================
-         VERTIKALER CONTENT-BEREICH (KOMMT DANACH VON UNTEN)
+         RESTLICHE INHALTE (KOMMEN ERST BEIM SCROLLEN)
          ========================================================= -->
-    <main class="vertical-content">
+    <main class="main-content">
         <div class="single-column-layout">
 
             <!-- SEKTION 01: AUSGEWÄHLTE ARBEITEN -->
