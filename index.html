@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jakob Gastell — Mediengestalter Digital & Print</title>
-    <!-- Fonts: Playfair Display (für die markanten Editorial-Titel) + Plus Jakarta Sans + JetBrains Mono -->
+    <!-- Moderne Editorial Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -12,15 +12,21 @@
 </head>
 <body>
 
-    <!-- VERSTECKTE NAVIGATIONSLEISTE (BLENDET ERST NACH DEN 3 SLIDES EIN) -->
+    <!-- VERSTECKTE NAVIGATIONSLEISTE (BLENDET ERST BEIM SCROLLEN EIN) -->
     <header id="main-navbar" class="topbar" aria-hidden="true">
         <div class="topbar-inner">
-            <nav class="top-nav">
-                <a href="#start" class="nav-item">Start</a>
-                <a href="#arbeiten" class="nav-item">Arbeiten</a>
-                <a href="#schwerpunkte" class="nav-item">Schwerpunkte</a>
-                <a href="#blog" class="nav-item">Blog</a>
+            <a href="#start" class="brand">
+                <span class="status-dot"></span>
+                <span>Jakob Gastell</span>
+            </a>
+
+            <nav class="top-nav hide-mobile">
+                <a href="#arbeiten" class="nav-item"><span class="mono">01</span> Arbeiten</a>
+                <a href="#schwerpunkte" class="nav-item"><span class="mono">02</span> Schwerpunkte</a>
+                <a href="#arbeitsweise" class="nav-item"><span class="mono">03</span> Arbeitsweise</a>
+                <a href="#kontakt" class="nav-item"><span class="mono">04</span> Kontakt</a>
             </nav>
+
             <button id="theme-toggle" class="theme-switch" aria-label="Darstellung wechseln">
                 <span class="mono" id="theme-text">[DARK]</span>
             </button>
@@ -28,56 +34,33 @@
     </header>
 
     <!-- =========================================================
-         HORIZONTALE SCROLL-STAGE (3 VOLLBILD-SLIDES NACH LINKS)
+         STARTBEREICH (100% VOLLBILD MIT HINTERGRUNDBILD)
+         NUR NAME, TITEL & TEXT
          ========================================================= -->
-    <section id="start" class="horizontal-scroll-wrapper">
-        <div class="horizontal-sticky">
-            <div id="horizontal-track" class="horizontal-track">
-                
-                <!-- SLIDE 1: NAME & BERUF -->
-                <div class="h-slide slide-intro">
-                    <div class="slide-caption slide-caption-dark">
-                        <p class="slide-kicker">Jakob Gastell</p>
-                        <h1 class="slide-serif-title">
-                            Mediengestalter<br>
-                            Digital und Print
-                        </h1>
-                    </div>
-                    <span class="scroll-hint mono">SCROLLEN ↓</span>
-                </div>
+    <section id="start" class="hero-fullscreen">
+        <!-- Dunkler Verlauf über dem Hintergrundbild, damit die Schrift immer perfekt lesbar ist -->
+        <div class="hero-bg-overlay"></div>
 
-                <!-- SLIDE 2: DIGITAL & -->
-                <div class="h-slide slide-digital">
-                    <div class="slide-overlay"></div>
-                    <div class="slide-caption slide-caption-light">
-                        <h2 class="slide-serif-title">Digital &amp;</h2>
-                    </div>
-                </div>
+        <div class="hero-container">
+            <p class="hero-name hero-anim">Jakob Gastell</p>
+            
+            <h1 class="hero-title hero-anim-delay-1">
+                Mediengestalter für Digital &amp; Print.
+            </h1>
 
-                <!-- SLIDE 3: PRINT -->
-                <div class="h-slide slide-print">
-                    <div class="slide-overlay"></div>
-                    <div class="slide-caption slide-caption-light">
-                        <h2 class="slide-serif-title">Print</h2>
-                    </div>
-                </div>
-
-            </div>
+            <p class="hero-text hero-anim-delay-2">
+                Fokus auf reduzierte Typografie, durchdachte Printmedien und zeitgemäße visuelle Konzepte — vom ersten Entwurf bis zur finalen Reinzeichnung.
+            </p>
         </div>
+
+        <span class="scroll-indicator mono">SCROLLEN ↓</span>
     </section>
 
     <!-- =========================================================
-         VERTIKALER CONTENT-BEREICH (KOMMT DANACH VON UNTEN)
+         RESTLICHE INHALTE (KOMMEN ERST BEIM SCROLLEN)
          ========================================================= -->
-    <main class="vertical-content">
+    <main class="main-content">
         <div class="single-column-layout">
-
-            <!-- INTRO STATEMENT (WIE IN ANHANG 2) -->
-            <section class="statement-section reveal">
-                <p class="statement-text scroll-highlight">
-                    Fokus auf reduzierte Typografie, durchdachte Printmedien und zeitgemäße visuelle Konzepte — vom ersten Entwurf bis zur finalen Reinzeichnung.
-                </p>
-            </section>
 
             <!-- SEKTION 01: AUSGEWÄHLTE ARBEITEN -->
             <section id="arbeiten" class="stream-section reveal">
@@ -165,11 +148,11 @@
                 </div>
             </section>
 
-            <!-- SEKTION 03: BLOG / PROZESS -->
-            <section id="blog" class="stream-section reveal">
+            <!-- SEKTION 03: ARBEITSWEISE -->
+            <section id="arbeitsweise" class="stream-section reveal">
                 <div class="section-meta">
-                    <span class="mono">[03] BLOG &amp; ARBEITSWEISE</span>
-                    <span class="mono">EINBLICKE</span>
+                    <span class="mono">[03] PROZESS &amp; ARBEITSWEISE</span>
+                    <span class="mono">04 SCHRITTE</span>
                 </div>
 
                 <div class="minimal-accordion">
