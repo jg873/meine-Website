@@ -1,47 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-        // 1. HORIZONTALER SWIPE (DESKTOP: SCROLL-TRACK / MOBILE: NATIVES TOUCH-SWIPE)
-    const hWrapper = document.querySelector('.horizontal-scroll-wrapper');
-    const hTrack = document.getElementById('horizontal-track');
+    // 1. NAVIGATIONSLEISTE BEIM SCROLLEN EINBLENDEN
+    const heroSection = document.getElementById('start');
     const navbar = document.getElementById('main-navbar');
 
-    let targetProgress = 0;
-    let currentProgress = 0;
-    let cachedScrollableDistance = 1;
-    let lastWidth = window.innerWidth;
-
-    const isMobile = () => window.innerWidth <= 768;
-
-    const measureDimensions = () => {
-        if (!hWrapper) return;
-        const stickyEl = hWrapper.querySelector('.horizontal-sticky');
-        const stickyHeight = stickyEl ? stickyEl.offsetHeight : window.innerHeight;
-        cachedScrollableDistance = Math.max(1, hWrapper.offsetHeight - stickyHeight);
-    };
-
-    const updateTargetScroll = () => {
-        if (!hWrapper) return;
-        const rect = hWrapper.getBoundingClientRect();
-
-        if (isMobile()) {
-            // Auf dem Handy: Navbar einblenden, sobald man nach unten aus dem Hero scrollt
-            if (rect.bottom <= window.innerHeight * 0.25) {
-                navbar.classList.add('visible');
-                navbar.setAttribute('aria-hidden', 'false');
-            } else {
-                navbar.classList.remove('visible');
-                navbar.setAttribute('aria-hidden', 'true');
-            }
-            return;
-        }
-
-        let raw = -rect.top / cachedScrollableDistance;
-        targetProgress = Math.max(0, Math.min(1, raw));
-
-        const stickyEl = hWrapper.querySelector('.horizontal-sticky');
-        const stickyHeight = stickyEl ? stickyEl.offsetHeight : window.innerHeight;
-
-        if (rect.bottom <= stickyHeight * 0.88) {
+    const handleNavbarVisibility = () => {
+        if (!heroSection || !navbar) return;
+        const rect = heroSection.getBoundingClientRect();
+        
+        // Sobald man über 65% der Startseite hinweggescrollt ist, blendet die Leiste ein
+        if (rect.bottom <= window.innerHeight * 0.35) {
             navbar.classList.add('visible');
             navbar.setAttribute('aria-hidden', 'false');
         } else {
@@ -50,31 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    const animateHorizontalTrack = () => {
-        if (hTrack && !isMobile()) {
-            currentProgress += (targetProgress - currentProgress) * 0.14;
-            if (Math.abs(targetProgress - currentProgress) < 0.0005) {
-                currentProgress = targetProgress;
-            }
-            const translateX = -currentProgress * 100;
-            hTrack.style.transform = `translate3d(${translateX}vw, 0, 0)`;
-        }
-        requestAnimationFrame(animateHorizontalTrack);
-    };
-
-    measureDimensions();
-    updateTargetScroll();
-    currentProgress = targetProgress;
-    requestAnimationFrame(animateHorizontalTrack);
-
-    window.addEventListener('scroll', updateTargetScroll, { passive: true });
-    window.addEventListener('resize', () => {
-        if (window.innerWidth !== lastWidth) {
-            lastWidth = window.innerWidth;
-            measureDimensions();
-        }
-        updateTargetScroll();
-    });
+    window.addEventListener('scroll', handleNavbarVisibility, { passive: true });
+    handleNavbarVisibility();
 
     // 2. SCROLL REVEAL FÜR UNTERE INHALTE
     const revealEls = document.querySelectorAll('.reveal');
