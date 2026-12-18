@@ -501,7 +501,7 @@ button {
 }
 
 .process-item {
-  background-color: var(--bg-dark-elevated);
+  background-color: var(--bg-black);
   padding: 24px;
   display: flex;
   flex-direction: column;
