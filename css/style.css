@@ -256,8 +256,8 @@ button {
 }
 
 .btn-orange:hover {
-  background-color: var(--bg-white);
-  color: var(--text-black);
+  background-color: var(--bg-black);
+  color: var(--text-white);
 }
 
 .full-width {
@@ -464,11 +464,11 @@ button {
   line-height: 1.55;
 }
 
-/* ARBEITSWEISE */
+/* ARBEITSWEISE (WEISSER HINTERGRUND, SCHWARZ & ORANGE) */
 .statement-section {
-  background-color: var(--bg-black);
-  color: var(--text-white);
-  padding: 56px 32px 84px;
+  background-color: var(--bg-white);
+  color: var(--text-black);
+  padding: 72px 32px 84px;
 }
 
 .statement-meta {
@@ -479,7 +479,7 @@ button {
   font-weight: 300;
   font-size: 0.84rem;
   letter-spacing: 0.03em;
-  color: #a6a6a6;
+  color: var(--text-muted);
   margin-bottom: 32px;
 }
 
@@ -488,6 +488,7 @@ button {
   font-size: clamp(2.4rem, 4.8vw, 4.6rem);
   line-height: 0.96;
   letter-spacing: -0.01em;
+  color: var(--text-black);
   max-width: 24ch;
   margin-bottom: 44px;
 }
@@ -533,7 +534,7 @@ button {
   max-width: 52ch;
   font-family: var(--font-thin);
   font-weight: 300;
-  color: #d4d4d4;
+  color: var(--text-black);
   font-size: 1.02rem;
   line-height: 1.6;
 }
@@ -551,7 +552,7 @@ button {
   font-size: 0.85rem;
   letter-spacing: 0.06em;
   color: var(--accent-orange);
-  margin-bottom: 12px;
+  margin-bottom: 28px;
 }
 
 .page-hero h1 {
@@ -1151,7 +1152,8 @@ button {
 
   .hero-headline {
     margin: 28px 0;
-    font-size: clamp(3.1rem, 14vw, 4.6rem);
+    font-size: clamp(2.1rem, 11.5vw, 3.6rem);
+    overflow-wrap: break-word;
   }
 
   .hero-right {
@@ -1218,42 +1220,4 @@ button {
     justify-content: flex-start;
     align-items: flex-start;
   }
-
-   .page-hero-kicker {
-  margin-bottom: 28px;
-}
-
-   @media (max-width: 680px) {
-  .hero-headline {
-    font-size: clamp(2.1rem, 11.5vw, 3.6rem);
-    overflow-wrap: break-word;
-  }
-
-  .hero-left {
-    padding-right: 20px;
-  }
-      /* =========================================================
-   PROZESS & ARBEITSWEISE: WEISSER HINTERGRUND & SCHWARZ/ORANGE
-   ========================================================= */
-
-.statement-section {
-  background-color: var(--bg-white);
-  color: var(--text-black);
-}
-
-.statement-meta {
-  color: var(--text-muted);
-}
-
-.statement-headline {
-  color: var(--text-black);
-}
-
-.statement-bottom p {
-  color: var(--text-black);
-}
-
-}
-
-
 }
