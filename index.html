@@ -1,299 +1,258 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jakob Gastell — Mediengestalter Digital & Print</title>
-    <!-- Moderne Editorial Fonts: Playfair Display, Plus Jakarta Sans & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jakob Gastell — Mediengestalter Digital &amp; Print</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body> 
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <span class="brand-dot"></span>
+      <span>JAKOB GASTELL</span>
+    </a>
 
-    <!-- VERSTECKTE NAVIGATIONSLEISTE (BLENDET ERST BEIM SCROLLEN EIN) -->
-    <header id="main-navbar" class="topbar" aria-hidden="true">
-        <div class="topbar-inner">
-            <a href="#start" class="brand">
-                <span class="status-dot"></span>
-                <span>Jakob Gastell</span>
-            </a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <a href="index.html" class="active">START</a>
+      <a href="arbeiten.html">ARBEITEN</a>
+      <a href="blog.html">BLOG</a>
+      <a href="ueber-mich.html">ÜBER MICH</a>
+    </nav>
 
-            <nav class="top-nav hide-mobile">
-                <a href="#arbeiten" class="nav-item"><span class="mono">01</span> Arbeiten</a>
-                <a href="#schwerpunkte" class="nav-item"><span class="mono">02</span> Schwerpunkte</a>
-                <a href="#arbeitsweise" class="nav-item"><span class="mono">03</span> Arbeitsweise</a>
-                <a href="#kontakt" class="nav-item"><span class="mono">04</span> Kontakt</a>
-            </nav>
+    <div class="header-actions">
+      <button type="button" class="btn-header hide-mobile" id="openContactTop">[ KONTAKT ]</button>
+      <button
+        type="button"
+        class="burger-btn"
+        id="burgerToggle"
+        aria-label="Menü öffnen"
+        aria-expanded="false"
+        aria-controls="mobileNavOverlay"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
 
-            <button id="theme-toggle" class="theme-switch" aria-label="Darstellung wechseln">
-                <span class="mono" id="theme-text">[DARK]</span>
-            </button>
+  <div class="mobile-nav-overlay" id="mobileNavOverlay" aria-hidden="true">
+    <nav class="mobile-nav-menu" aria-label="Mobile Navigation">
+      <a href="index.html" class="active">START</a>
+      <a href="arbeiten.html">ARBEITEN</a>
+      <a href="blog.html">BLOG</a>
+      <a href="ueber-mich.html">ÜBER MICH</a>
+      <button type="button" class="mobile-nav-contact" id="openContactMobile">[ KONTAKT ]</button>
+    </nav>
+  </div>
+
+  <main id="start">
+    <section class="hero-grid">
+      <div class="hero-left">
+        <div class="meta-bar">
+          <span>MÜNCHEN</span>
         </div>
-    </header>
 
-    <!-- =========================================================
-         STARTBEREICH (100% VOLLBILD MIT DEINEM HINTERGRUNDBILD)
-         NUR NAME, TITEL & TEXT
-         ========================================================= -->
-    <section id="start" class="hero-fullscreen">
-        <!-- Dunkler Verlauf über dem Hintergrundbild, damit die Schrift immer perfekt lesbar ist -->
-        <div class="hero-bg-overlay"></div>
+        <h1 class="hero-headline">
+          <span>MEDIENGESTALTER</span>
+          <span class="text-orange">DIGITAL</span>
+          <span>&amp; PRINT.</span>
+        </h1>
 
-        <div class="hero-container">
-            <p class="hero-name hero-anim">Jakob Gastell</p>
-            
-            <h1 class="hero-title hero-anim-delay-1">
-                Mediengestalter Digital &amp; Print.
-            </h1>
+        <div class="hero-footer">
+          <p class="hero-lead">
+            Fokus auf reduzierte Typografie, durchdachte Printmedien und zeitgemäße visuelle Konzepte —
+            vom ersten Entwurf bis zur finalen Reinzeichnung.
+          </p>
+          <a href="arbeiten.html" class="btn-primary">ARBEITEN ANSEHEN ↘</a>
+        </div>
+      </div>
 
-            <p class="hero-text hero-anim-delay-2">
-                Fokus auf reduzierte Typografie, durchdachte Printmedien und zeitgemäße visuelle Konzepte — vom ersten Entwurf bis zur finalen Reinzeichnung.
-            </p>
+      <div class="hero-right">
+        <div class="oversized-letter" aria-hidden="true">G</div>
+
+        <div class="portrait-frame">
+          <img
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85"
+            alt="Kontrastreiches Schwarz-Weiß-Porträt im Profil"
+          />
+          <div class="grain-overlay"></div>
         </div>
 
-        <span class="scroll-indicator mono">SCROLLEN ↓</span>
+        <div class="stamp-wrapper" aria-hidden="true">
+          <svg viewBox="0 0 140 140" class="stamp-svg">
+            <defs>
+              <path
+                id="stampCircle"
+                d="M 70, 70 m -52, 0 a 52,52 0 1,1 104,0 a 52,52 0 1,1 -104,0"
+              />
+            </defs>
+            <circle cx="70" cy="70" r="66" fill="#0A0A0A" stroke="#FF4400" stroke-width="1.5" />
+            <circle cx="70" cy="70" r="36" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="3 3" />
+            <text fill="#FFFFFF" font-size="9.5" font-family="Plus Jakarta Sans, sans-serif" font-weight="300" letter-spacing="2.3">
+              <textPath href="#stampCircle">
+                JAKOB GASTELL • DIGITAL &amp; PRINT •
+              </textPath>
+            </text>
+            <circle cx="70" cy="70" r="7" fill="#FF4400" />
+          </svg>
+        </div>
+
+        <div class="hero-caption">
+          <span>JAKOB GASTELL</span>
+          <span>MÜNCHEN</span>
+        </div>
+      </div>
     </section>
 
-    <!-- =========================================================
-         RESTLICHE INHALTE (KOMMEN ERST BEIM SCROLLEN)
-         ========================================================= -->
-    <main class="main-content">
-        <div class="single-column-layout">
-
-            <!-- SEKTION 01: AUSGEWÄHLTE ARBEITEN -->
-            <section id="arbeiten" class="stream-section reveal">
-                <div class="section-meta">
-                    <span class="mono">[01] AUSGEWÄHLTE ARBEITEN</span>
-                    <span class="mono">04 PROJEKTE</span>
-                </div>
-
-                <div class="project-index">
-                    <a href="projekt-poster.html" class="project-row">
-                        <div class="project-left">
-                            <span class="mono project-num">01</span>
-                            <h2 class="project-name">Poster-Serie</h2>
-                        </div>
-                        <div class="project-right">
-                            <span class="project-cat">Print / Typografie</span>
-                            <span class="mono project-year">2026</span>
-                            <span class="project-arrow">→</span>
-                        </div>
-                    </a>
-
-                    <a href="projekt-flyer.html" class="project-row">
-                        <div class="project-left">
-                            <span class="mono project-num">02</span>
-                            <h2 class="project-name">Flyer &amp; Editorial</h2>
-                        </div>
-                        <div class="project-right">
-                            <span class="project-cat">Satz / Druck</span>
-                            <span class="mono project-year">2026</span>
-                            <span class="project-arrow">→</span>
-                        </div>
-                    </a>
-
-                    <a href="projekt-rollup.html" class="project-row">
-                        <div class="project-left">
-                            <span class="mono project-num">03</span>
-                            <h2 class="project-name">Rollup Systeme</h2>
-                        </div>
-                        <div class="project-right">
-                            <span class="project-cat">Großformat / Messe</span>
-                            <span class="mono project-year">2025</span>
-                            <span class="project-arrow">→</span>
-                        </div>
-                    </a>
-
-                    <a href="projekt-illustrationen.html" class="project-row">
-                        <div class="project-left">
-                            <span class="mono project-num">04</span>
-                            <h2 class="project-name">Illustrationen</h2>
-                        </div>
-                        <div class="project-right">
-                            <span class="project-cat">Digital / Illustration</span>
-                            <span class="mono project-year">2025</span>
-                            <span class="project-arrow">→</span>
-                        </div>
-                    </a>
-                </div>
-            </section>
-
-            <!-- SEKTION 02: SCHWERPUNKTE -->
-            <section id="schwerpunkte" class="stream-section reveal">
-                <div class="section-meta">
-                    <span class="mono">[02] GESTALTERISCHE SCHWERPUNKTE</span>
-                    <span class="mono">DIGITAL &amp; PRINT</span>
-                </div>
-
-                <div class="discipline-grid">
-                    <div class="discipline-box">
-                        <span class="mono box-index">A / PRINT</span>
-                        <h3>Editorial &amp; Werbemittel</h3>
-                        <p>Konzeption, Rasteraufbau, Typografie und druckfertige Aufbereitung für Plakate, Flyer, Broschüren und Rollups.</p>
-                    </div>
-
-                    <div class="discipline-box">
-                        <span class="mono box-index">B / DIGITAL</span>
-                        <h3>Screendesign &amp; Visuals</h3>
-                        <p>Klare digitale Gestaltungsraster, Web-Layouts und konsistente visuelle Assets für moderne Markenauftritte.</p>
-                    </div>
-
-                    <div class="discipline-box">
-                        <span class="mono box-index">C / GRAFIK</span>
-                        <h3>Illustration &amp; Form</h3>
-                        <p>Eigenständige digitale Illustrationen, Vektorgrafiken und Key-Visuals mit hohem Wiedererkennungswert.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SEKTION 03: ARBEITSWEISE -->
-            <section id="arbeitsweise" class="stream-section reveal">
-                <div class="section-meta">
-                    <span class="mono">[03] PROZESS &amp; ARBEITSWEISE</span>
-                    <span class="mono">04 SCHRITTE</span>
-                </div>
-
-                <div class="minimal-accordion">
-                    <div class="acc-item">
-                        <button class="acc-trigger">
-                            <span><em class="mono">01</em> Konzeption &amp; Recherche</span>
-                            <span class="acc-icon mono">+</span>
-                        </button>
-                        <div class="acc-panel">
-                            <p>Analyse von Zielgruppe, Format und Botschaft. Entwicklung von visuellen Leitideen, Moodboards und ersten Layout-Skizzen.</p>
-                        </div>
-                    </div>
-
-                    <div class="acc-item">
-                        <button class="acc-trigger">
-                            <span><em class="mono">02</em> Typografie &amp; Gestaltung</span>
-                            <span class="acc-icon mono">+</span>
-                        </button>
-                        <div class="acc-panel">
-                            <p>Aufbau präziser Gestaltungsraster, Auswahl charakterstarker Schriften, Farbwelten und Ausarbeitung individueller Illustrationen.</p>
-                        </div>
-                    </div>
-
-                    <div class="acc-item">
-                        <button class="acc-trigger">
-                            <span><em class="mono">03</em> Reinzeichnung &amp; Druckvorstufe</span>
-                            <span class="acc-icon mono">+</span>
-                        </button>
-                        <div class="acc-panel">
-                            <p>Technisch einwandfreie Druckdaten (CMYK, Beschnitt, Farbprofile, Papier- und Materialabstimmung) für Offset- und Digitaldruck.</p>
-                        </div>
-                    </div>
-
-                    <div class="acc-item">
-                        <button class="acc-trigger">
-                            <span><em class="mono">04</em> Digitale Umsetzung</span>
-                            <span class="acc-icon mono">+</span>
-                        </button>
-                        <div class="acc-panel">
-                            <p>Medienübergreifende Adaption der Gestaltung für digitale Formate, Präsentationen und Web-Anwendungen.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SEKTION 04: KONTAKT & FOOTER -->
-            <footer id="kontakt" class="stream-footer reveal">
-                <div class="section-meta">
-                    <span class="mono">[04] KONTAKT</span>
-                    <span class="mono">VERFÜGBAR FÜR PROJEKTE</span>
-                </div>
-
-                <div class="footer-cta">
-                    <h2 class="scroll-highlight">Interesse an einem Austausch oder weiteren Arbeitsproben?</h2>
-                    <div class="contact-actions">
-                        <a href="mailto:jakobgastell@gmail.com" class="cta-btn">
-                            <span>jakobgastell@gmail.com</span>
-                            <span class="mono">↗</span>
-                        </a>
-                        <div class="social-row mono">
-                            <a href="#" target="_blank">IG</a>
-                            <span>/</span>
-                            <a href="#" target="_blank">BE</a>
-                            <span>/</span>
-                            <a href="#" target="_blank">IN</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="footer-end mono">
-                    <div class="footer-legal-group">
-                        <span>© 2026 JAKOB GASTELL</span>
-                        <div class="legal-buttons">
-                            <button type="button" class="legal-btn" data-legal="IMPRESSUM">Impressum</button>
-                            <span>/</span>
-                            <button type="button" class="legal-btn" data-legal="DATENSCHUTZ">Datenschutz</button>
-                        </div>
-                    </div>
-                    <button id="back-to-top" class="top-btn">[NACH OBEN ↑]</button>
-                </div>
-            </footer>
-
+    <section id="schwerpunkte" class="strip-section" aria-label="Gestalterische Schwerpunkte">
+      <article class="strip-item">
+        <div class="strip-top">
+          <span class="strip-tag">PRINT</span>
+          <span class="strip-arrow">↗</span>
         </div>
-    </main>
+        <h2>EDITORIAL &amp; WERBEMITTEL</h2>
+        <p>
+          Konzeption, Rasteraufbau, Typografie und druckfertige Aufbereitung für Plakate, Flyer,
+          Broschüren und Rollups.
+        </p>
+      </article>
 
-    <!-- MODAL KASTEN FÜR IMPRESSUM & DATENSCHUTZ -->
-     <!-- MODAL KASTEN FÜR IMPRESSUM & DATENSCHUTZ -->
-    <div id="legal-modal" class="legal-modal" aria-hidden="true">
-        <div class="legal-modal-box" style="max-width: 540px; max-height: 82vh; overflow-y: auto;">
-            <div class="legal-modal-header">
-                <span id="legal-modal-title" class="mono">IMPRESSUM</span>
-                <button type="button" id="legal-modal-close" class="legal-close mono">[SCHLIESSEN ×]</button>
-            </div>
-            <div class="legal-modal-body">
-                <p>Angaben gemäß § 5 DDG</p>
-
-                <p style="margin-top: 14px;">
-                    <strong>Jakob Gastell</strong><br>
-                    Mediengestalter Digital &amp; Print<br>
-                    Am Graben 12a<br>
-                    81735 München<br>
-                    Deutschland
-                </p>
-
-                <p style="margin-top: 14px;">
-                    <strong>Kontakt</strong><br>
-                    E-Mail: <a href="mailto:jakobgastell@gmail.com">jakobgastell@gmail.com</a><br>
-                    Webseite: <a href="https://jakobgastell.github.io">jakobgastell.de</a>
-                </p>
-
-                <p style="margin-top: 14px;">
-                    <strong>Inhaltlich verantwortlich gemäß § 18 Abs. 2 MStV:</strong><br>
-                    Jakob Gastell<br>
-                    Am Graben 12a<br>
-                    81735 München<br>
-                    Deutschland
-                </p>
-
-                <p style="margin-top: 18px;">
-                    <strong>Haftung für Inhalte</strong><br>
-                    Die Inhalte dieser Webseite wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte übernehme ich jedoch keine Gewähr.
-                </p>
-
-                <p style="margin-top: 14px;">
-                    <strong>Haftung für Links</strong><br>
-                    Diese Webseite enthält ggf. Links zu externen Webseiten Dritter, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.
-                </p>
-
-                <p class="legal-note">
-                    <strong>Urheberrecht</strong><br>
-                    Die auf dieser Webseite verwendeten Inhalte, Texte, Bilder und Gestaltungen unterliegen dem deutschen Urheberrecht. Jede Art der Verwertung bedarf meiner schriftlichen Zustimmung, sofern nicht ausdrücklich anders gekennzeichnet.
-                </p>
-            </div>
+      <article class="strip-item">
+        <div class="strip-top">
+          <span class="strip-tag">DIGITAL</span>
+          <span class="strip-arrow">↗</span>
         </div>
+        <h2>SCREENDESIGN &amp; VISUALS</h2>
+        <p>
+          Klare digitale Gestaltungsraster, Web-Layouts und konsistente visuelle Assets für moderne
+          Markenauftritte.
+        </p>
+      </article>
+
+      <article class="strip-item">
+        <div class="strip-top">
+          <span class="strip-tag">GRAFIK</span>
+          <span class="strip-arrow">↗</span>
+        </div>
+        <h2>ILLUSTRATION &amp; FORM</h2>
+        <p>
+          Eigenständige digitale Illustrationen, Vektorgrafiken und Key-Visuals mit hohem
+          Wiedererkennungswert.
+        </p>
+      </article>
+    </section>
+
+    <section id="arbeitsweise" class="statement-section">
+      <div class="statement-meta">
+        <span>PROZESS &amp; ARBEITSWEISE</span>
+        <span>VOM ERSTEN ENTWURF BIS ZUR REINZEICHNUNG</span>
+      </div>
+
+      <h2 class="statement-headline">
+        REDUZIERTE TYPOGRAFIE, DURCHDACHTE PRINTMEDIEN UND
+        <span class="text-orange">ZEITGEMÄSSE VISUELLE KONZEPTE.</span>
+      </h2>
+
+      <div class="process-list">
+        <article class="process-item">
+          <h3>KONZEPTION &amp; RECHERCHE</h3>
+          <p>
+            Analyse von Zielgruppe, Format und Botschaft. Entwicklung von visuellen Leitideen,
+            Moodboards und ersten Layout-Skizzen.
+          </p>
+        </article>
+
+        <article class="process-item">
+          <h3>TYPOGRAFIE &amp; GESTALTUNG</h3>
+          <p>
+            Aufbau präziser Gestaltungsraster, Auswahl charakterstarker Schriften, Farbwelten und
+            Ausarbeitung individueller Illustrationen.
+          </p>
+        </article>
+
+        <article class="process-item">
+          <h3>REINZEICHNUNG &amp; DRUCKVORSTUFE</h3>
+          <p>
+            Technisch einwandfreie Druckdaten (CMYK, Beschnitt, Farbprofile, Papier- und
+            Materialabstimmung) für Offset- und Digitaldruck.
+          </p>
+        </article>
+
+        <article class="process-item">
+          <h3>DIGITALE UMSETZUNG</h3>
+          <p>
+            Medienübergreifende Adaption der Gestaltung für digitale Formate, Präsentationen und
+            Web-Anwendungen.
+          </p>
+        </article>
+      </div>
+
+      <div class="statement-bottom">
+        <p>
+          Interesse an einem Austausch oder weiteren Arbeitsproben? Öffne direkt das
+          Kontaktformular.
+        </p>
+        <button type="button" class="btn-orange" id="openContactMid">[ KONTAKT ] ↗</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt" class="site-footer">
+    <div class="footer-col">
+      <span class="copyright">© 2026 JAKOB GASTELL</span>
     </div>
 
-    <script src="js/script.js"></script>
-</body>
-</html>
+    <div class="footer-col">
+      <button type="button" class="legal-btn" data-legal="IMPRESSUM">Impressum</button>
+    </div>
 
+    <div class="footer-col">
+      <div class="footer-links">
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+      </div>
+    </div>
 
-    <script src="js/script.js"></script>
+    <div class="footer-col footer-right">
+      <button type="button" class="btn-primary" id="openContactFooter">NACHRICHT SENDEN ↗</button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+    <div class="modal-box modal-box-sm" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+      <div class="modal-header">
+        <span class="thin-meta">KONTAKT</span>
+        <button type="button" class="modal-close" id="closeContactModal">SCHLIESSEN [ESC]</button>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <h2 id="contactModalTitle">ANFRAGE SENDEN</h2>
+        <label><span>NAME</span><input type="text" name="name" required placeholder="Dein Name" /></label>
+        <label><span>E-MAIL</span><input type="email" name="email" required placeholder="deine@email.de" /></label>
+        <label><span>NACHRICHT</span><textarea name="message" rows="4" required placeholder="Worum geht es?"></textarea></label>
+        <button type="submit" class="btn-orange full-width">NACHRICHT ABSENDEN ↗</button>
+        <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="legalModal" aria-hidden="true">
+    <div class="modal-box modal-box-sm" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+      <div class="modal-header">
+        <span class="thin-meta" id="legalModalTitle">IMPRESSUM</span>
+        <button type="button" class="modal-close" id="closeLegalModal">SCHLIESSEN [ESC]</button>
+      </div>
+      <div class="legal-modal-body" id="legalModalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
