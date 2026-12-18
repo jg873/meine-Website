@@ -1253,6 +1253,33 @@ section.statement-section .process-item p {
     font-size: clamp(2.1rem, 11.5vw, 3.6rem);
     overflow-wrap: break-word;
   }
+   /* Prozess-Block wie Schwerpunkte: dunkler Hintergrund & gräulich-dunkle Karten */
+section.statement-section .process-list {
+  background-color: var(--bg-black);
+  padding: 32px;
+  gap: 20px;
+}
+
+section.statement-section .process-item {
+  background-color: var(--bg-dark-elevated);
+  color: var(--text-white);
+  border: none;
+  padding: 28px 24px;
+  transition: background-color 0.2s ease;
+}
+
+section.statement-section .process-item:hover {
+  background-color: #1f1f1f;
+}
+
+section.statement-section .process-item h3 {
+  color: var(--text-white);
+}
+
+section.statement-section .process-item p {
+  color: #c8c8c8;
+}
+
 }
 
 
