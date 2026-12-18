@@ -1220,4 +1220,20 @@ button {
     justify-content: flex-start;
     align-items: flex-start;
   }
+
+   /* Prozess-Kacheln auf weißem Hintergrund wie die Kacheln davor */
+section.statement-section .process-item {
+  background-color: #ffffff;
+  color: #0a0a0a;
+  border: 1px solid #e5e5e2;
+}
+
+section.statement-section .process-item h3 {
+  color: #0a0a0a;
+}
+
+section.statement-section .process-item p {
+  color: #595959;
+}
+
 }
