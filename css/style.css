@@ -1218,4 +1218,9 @@ button {
     justify-content: flex-start;
     align-items: flex-start;
   }
+
+   .page-hero-kicker {
+  margin-bottom: 28px;
+}
+
 }
