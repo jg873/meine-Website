@@ -1223,4 +1223,16 @@ button {
   margin-bottom: 28px;
 }
 
+   @media (max-width: 680px) {
+  .hero-headline {
+    font-size: clamp(2.1rem, 11.5vw, 3.6rem);
+    overflow-wrap: break-word;
+  }
+
+  .hero-left {
+    padding-right: 20px;
+  }
+}
+
+
 }
