@@ -1232,6 +1232,27 @@ button {
   .hero-left {
     padding-right: 20px;
   }
+      /* =========================================================
+   PROZESS & ARBEITSWEISE: WEISSER HINTERGRUND & SCHWARZ/ORANGE
+   ========================================================= */
+
+.statement-section {
+  background-color: var(--bg-white);
+  color: var(--text-black);
+}
+
+.statement-meta {
+  color: var(--text-muted);
+}
+
+.statement-headline {
+  color: var(--text-black);
+}
+
+.statement-bottom p {
+  color: var(--text-black);
+}
+
 }
 
 
