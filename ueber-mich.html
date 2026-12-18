@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Über mich — Jakob Gastell</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <span class="brand-dot"></span>
+      <span>JAKOB GASTELL</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <a href="index.html">START</a>
+      <a href="arbeiten.html">ARBEITEN</a>
+      <a href="blog.html">BLOG</a>
+      <a href="ueber-mich.html" class="active">ÜBER MICH</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn-header hide-mobile" id="openContactTop">[ KONTAKT ]</button>
+      <button
+        type="button"
+        class="burger-btn"
+        id="burgerToggle"
+        aria-label="Menü öffnen"
+        aria-expanded="false"
+        aria-controls="mobileNavOverlay"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav-overlay" id="mobileNavOverlay" aria-hidden="true">
+    <nav class="mobile-nav-menu" aria-label="Mobile Navigation">
+      <a href="index.html">START</a>
+      <a href="arbeiten.html">ARBEITEN</a>
+      <a href="blog.html">BLOG</a>
+      <a href="ueber-mich.html" class="active">ÜBER MICH</a>
+      <button type="button" class="mobile-nav-contact" id="openContactMobile">[ KONTAKT ]</button>
+    </nav>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <span class="page-hero-kicker">PROFIL</span>
+      <h1>ÜBER <span class="text-orange">MICH.</span></h1>
+    </section>
+
+    <section class="about-grid">
+      <div class="about-portrait">
+        <img
+          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85"
+          alt="Porträt Jakob Gastell"
+        />
+      </div>
+
+      <div class="about-content">
+        <h2>JAKOB GASTELL — MEDIENGESTALTER DIGITAL &amp; PRINT AUS MÜNCHEN.</h2>
+        <p>
+          Mein Fokus liegt auf reduzierter Typografie, durchdachten Printmedien und zeitgemäßen
+          visuellen Konzepten — vom ersten Entwurf bis zur finalen Reinzeichnung.
+        </p>
+        <p>
+          Ob Plakatserie, Flyer, Editorial, Großformat oder digitale Illustration: Mir ist
+          wichtig, dass Gestaltung klar funktioniert, technisch sauber umgesetzt ist und einen
+          eigenständigen Charakter hat.
+        </p>
+
+        <div class="about-facts">
+          <div class="about-fact-card">
+            <span>STANDORT</span>
+            <strong>München, Deutschland</strong>
+          </div>
+          <div class="about-fact-card">
+            <span>SCHWERPUNKTE</span>
+            <strong>Print, Editorial, Digital &amp; Illustration</strong>
+          </div>
+          <div class="about-fact-card">
+            <span>ARBEITSWEISE</span>
+            <strong>Konzeption bis Reinzeichnung</strong>
+          </div>
+          <div class="about-fact-card">
+            <span>AUSRICHTUNG</span>
+            <strong>Mediengestalter Digital &amp; Print</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt" class="site-footer">
+    <div class="footer-col">
+      <span class="copyright">© 2026 JAKOB GASTELL</span>
+    </div>
+
+    <div class="footer-col">
+      <button type="button" class="legal-btn" data-legal="IMPRESSUM">Impressum</button>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-links">
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+      </div>
+    </div>
+
+    <div class="footer-col footer-right">
+      <button type="button" class="btn-primary" id="openContactFooter">NACHRICHT SENDEN ↗</button>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+    <div class="modal-box modal-box-sm" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+      <div class="modal-header">
+        <span class="thin-meta">KONTAKT</span>
+        <button type="button" class="modal-close" id="closeContactModal">SCHLIESSEN [ESC]</button>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <h2 id="contactModalTitle">ANFRAGE SENDEN</h2>
+        <label><span>NAME</span><input type="text" name="name" required placeholder="Dein Name" /></label>
+        <label><span>E-MAIL</span><input type="email" name="email" required placeholder="deine@email.de" /></label>
+        <label><span>NACHRICHT</span><textarea name="message" rows="4" required placeholder="Worum geht es?"></textarea></label>
+        <button type="submit" class="btn-orange full-width">NACHRICHT ABSENDEN ↗</button>
+        <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="legalModal" aria-hidden="true">
+    <div class="modal-box modal-box-sm" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+      <div class="modal-header">
+        <span class="thin-meta" id="legalModalTitle">IMPRESSUM</span>
+        <button type="button" class="modal-close" id="closeLegalModal">SCHLIESSEN [ESC]</button>
+      </div>
+      <div class="legal-modal-body" id="legalModalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
